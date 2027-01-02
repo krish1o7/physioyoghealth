@@ -88,8 +88,6 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
 
       <Header
-        theme={theme}
-        onThemeChange={setTheme}
         onOpenBreathe={() => setBreatheOpen(true)}
         onOpenBooking={openBooking}
       />

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo.jsx';
-import { THEMES } from '../data/siteData.js';
 
-export default function Header({ theme, onThemeChange, onOpenBreathe, onOpenBooking }) {
+export default function Header({ onOpenBreathe, onOpenBooking }) {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
@@ -42,20 +41,6 @@ export default function Header({ theme, onThemeChange, onOpenBreathe, onOpenBook
       </nav>
 
       <div className="header-actions">
-        <div className="theme-switcher" role="group" aria-label="Switch pastel theme">
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={`theme-swatch${theme === t.id ? ' active' : ''}`}
-              title={t.label}
-              aria-label={`${t.label} theme`}
-              aria-pressed={theme === t.id}
-              style={{ '--sw': t.color }}
-              onClick={() => onThemeChange(t.id)}
-            />
-          ))}
-        </div>
         <button
           type="button"
           className="breathe-trigger"
